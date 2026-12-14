@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: fct_daily_revenue
+    description: >
+      Daily revenue by order date and payment method, using Finance's rules. Grain:
+      one row per (order_date, payment_method). An order paid with two methods
+      counts under both, so order_count must not be summed across methods.
+    config:
+      # Finance reads this table: enforce its columns and types at build time.
+      contract:
+        enforced: true
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "concat(order_date, '-', payment_method)"
+    columns:
+      - name: order_date
+        data_type: date
+        description: UTC date of the order's created_at.
+        constraints:
+          - type: not_null
+      - name: payment_method
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: order_count
+        data_type: bigint
+        description: Distinct orders with at least one successful payment by this method.
+      - name: amount
+        data_type: decimal(18, 2)
+        description: Sum of successful payments, in dollars.
+
+  - name: revenue_vs_finance
+    description: >
+      fct_daily_revenue next to finance_daily_revenue for the dates Finance covered,
+      with the differences per row. is_match = false marks a row that differs.
+    columns:
+      - name: is_match
+        data_tests: [not_null]

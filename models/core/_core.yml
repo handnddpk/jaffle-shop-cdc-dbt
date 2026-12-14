@@ -1,0 +1,127 @@
+version: 2
+
+models:
+  - name: orders
+    description: >
+      Current state of every order, one row per order_id, rebuilt incrementally from
+      CDC events. Deleted orders are kept as tombstones with is_deleted = true and
+      NULL attributes. Filter on "not is_deleted" for orders that exist in the app.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null:
+              config:
+                where: "not is_deleted"
+          # Warn only: orders 400, 1300 and 2200 belong to customers 900-902, who
+          # are in no export. The orders are real and Finance counts them.
+          - relationships:
+              arguments:
+                to: ref('customers')
+                field: customer_id
+              config:
+                severity: warn
+                where: "not is_deleted"
+      - name: status
+        data_tests:
+          - not_null:
+              config:
+                where: "not is_deleted"
+          - accepted_values:
+              arguments:
+                values: ["placed", "shipped", "completed", "return_pending", "returned"]
+              config:
+                where: "not is_deleted"
+      - name: created_at
+        data_tests:
+          - not_null:
+              config:
+                where: "not is_deleted"
+      - name: is_deleted
+        data_tests: [not_null]
+      - name: cdc_lsn
+        description: LSN of the event that produced this row's state.
+        data_tests: [not_null]
+      - name: cdc_ingested_at
+        description: When that event landed. Its maximum is the incremental high-water mark.
+        data_tests: [not_null]
+
+  - name: payments
+    description: >
+      Current state of every payment, one row per payment_id, rebuilt incrementally
+      from CDC events. amount_cents is in cents. gateway only exists from the week
+      the source team added it; it is NULL for payments last changed before that.
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests:
+          - not_null:
+              config:
+                where: "not is_deleted"
+          # Warn: CDC events for an order can land after its payment's events.
+          - relationships:
+              arguments:
+                to: ref('orders')
+                field: order_id
+              config:
+                severity: warn
+                where: "not is_deleted"
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["pending", "success", "failed"]
+              config:
+                where: "not is_deleted"
+      - name: payment_method
+        data_tests:
+          # Warn: a new method (apple_pay arrived mid-week) is not wrong, but
+          # Finance should know it shows up as a new revenue row.
+          - accepted_values:
+              arguments:
+                values: ["credit_card", "bank_transfer", "coupon", "gift_card", "apple_pay"]
+              config:
+                severity: warn
+                where: "not is_deleted"
+      - name: amount_cents
+        data_tests:
+          - not_null:
+              config:
+                where: "not is_deleted"
+          # Warn: payment 2186 is -3900 cents with status success. Finance counts it,
+          # so we keep it, but someone should confirm whether it is a refund.
+          - not_negative:
+              config:
+                severity: warn
+      - name: is_deleted
+        data_tests: [not_null]
+      - name: cdc_lsn
+        data_tests: [not_null]
+      - name: cdc_ingested_at
+        data_tests: [not_null]
+
+  - name: customers
+    description: Current version of each customer in the latest export. PII is hashed.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: is_test
+        description: Test accounts. Their orders are excluded from revenue.
+        data_tests: [not_null]
+
+  - name: customers_history
+    description: >
+      Every version of every customer (SCD type 2) from customers_snapshot.
+      valid_from / valid_to bound the period a version was current.
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          # Exactly one current version per customer.
+          - unique:
+              config:
+                where: "is_current"
+      - name: valid_from
+        data_tests: [not_null]

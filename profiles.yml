@@ -1,0 +1,14 @@
+jaffle_shop:
+  target: dev
+  outputs:
+    # The warehouse that is built batch by batch (incremental runs).
+    dev:
+      type: duckdb
+      path: warehouse.duckdb
+      threads: 4
+    # A second, independent warehouse built in one go with --full-refresh,
+    # used only to prove that incremental runs give the same result.
+    full:
+      type: duckdb
+      path: full_refresh.duckdb
+      threads: 4

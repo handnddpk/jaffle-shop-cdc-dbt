@@ -1,0 +1,226 @@
+12:09:59  Running with dbt=1.12.8
+12:10:00  Registered adapter: duckdb=1.11.1
+12:10:00  Found 10 models, 67 data tests, 1 seed, 1 snapshot, 3 sources, 518 macros, 3 unit tests
+12:10:00  
+12:10:00  Concurrency: 4 threads (target='dev')
+12:10:00  
+12:10:01  1 of 82 START seed file reference.finance_daily_revenue ........................ [RUN]
+12:10:01  2 of 82 START test source_accepted_values_cdc_orders_op__r__c__u__d ............ [RUN]
+12:10:01  3 of 82 START test source_accepted_values_cdc_payments_op__r__c__u__d .......... [RUN]
+12:10:01  4 of 82 START test source_not_null_app_customers_id ............................ [RUN]
+12:10:01  2 of 82 PASS source_accepted_values_cdc_orders_op__r__c__u__d .................. [PASS in 0.16s]
+12:10:01  3 of 82 PASS source_accepted_values_cdc_payments_op__r__c__u__d ................ [PASS in 0.16s]
+12:10:01  5 of 82 START test source_not_null_cdc_orders_event_id ......................... [RUN]
+12:10:01  6 of 82 START test source_not_null_cdc_orders_id ............................... [RUN]
+12:10:01  1 of 82 OK loaded seed file reference.finance_daily_revenue .................... [INSERT 31 in 0.16s]
+12:10:01  7 of 82 START test source_not_null_cdc_orders_ingested_at ...................... [RUN]
+12:10:01  4 of 82 PASS source_not_null_app_customers_id .................................. [PASS in 0.17s]
+12:10:01  8 of 82 START test source_not_null_cdc_orders_lsn .............................. [RUN]
+12:10:01  5 of 82 PASS source_not_null_cdc_orders_event_id ............................... [PASS in 0.08s]
+12:10:01  6 of 82 PASS source_not_null_cdc_orders_id ..................................... [PASS in 0.08s]
+12:10:01  7 of 82 PASS source_not_null_cdc_orders_ingested_at ............................ [PASS in 0.07s]
+12:10:01  9 of 82 START test source_not_null_cdc_orders_op ............................... [RUN]
+12:10:01  10 of 82 START test source_not_null_cdc_payments_event_id ...................... [RUN]
+12:10:01  11 of 82 START test source_not_null_cdc_payments_id ............................ [RUN]
+12:10:01  8 of 82 PASS source_not_null_cdc_orders_lsn .................................... [PASS in 0.07s]
+12:10:01  12 of 82 START test source_not_null_cdc_payments_ingested_at ................... [RUN]
+12:10:01  9 of 82 PASS source_not_null_cdc_orders_op ..................................... [PASS in 0.08s]
+12:10:01  11 of 82 PASS source_not_null_cdc_payments_id .................................. [PASS in 0.06s]
+12:10:01  10 of 82 PASS source_not_null_cdc_payments_event_id ............................ [PASS in 0.08s]
+12:10:01  12 of 82 PASS source_not_null_cdc_payments_ingested_at ......................... [PASS in 0.06s]
+12:10:01  13 of 82 START test source_not_null_cdc_payments_lsn ........................... [RUN]
+12:10:01  14 of 82 START test source_not_null_cdc_payments_op ............................ [RUN]
+12:10:01  15 of 82 START test source_unique_app_customers_id ............................. [RUN]
+12:10:01  16 of 82 START test not_null_finance_daily_revenue_order_date .................. [RUN]
+12:10:01  16 of 82 PASS not_null_finance_daily_revenue_order_date ........................ [PASS in 0.06s]
+12:10:01  14 of 82 PASS source_not_null_cdc_payments_op .................................. [PASS in 0.07s]
+12:10:01  13 of 82 PASS source_not_null_cdc_payments_lsn ................................. [PASS in 0.07s]
+12:10:01  17 of 82 START test not_null_finance_daily_revenue_payment_method .............. [RUN]
+12:10:01  15 of 82 PASS source_unique_app_customers_id ................................... [PASS in 0.07s]
+12:10:01  18 of 82 START unit_test stg_cdc__orders::stg_cdc__orders_keeps_one_copy_of_a_redelivered_event  [RUN]
+12:10:01  19 of 82 START sql view model staging.stg_cdc__payments ........................ [RUN]
+12:10:01  20 of 82 START sql table model pii.customers_pii ............................... [RUN]
+12:10:01  17 of 82 PASS not_null_finance_daily_revenue_payment_method .................... [PASS in 0.20s]
+12:10:01  21 of 82 START sql view model staging.stg_app__customers ....................... [RUN]
+12:10:01  19 of 82 OK created sql view model staging.stg_cdc__payments ................... [OK in 0.20s]
+12:10:01  22 of 82 START test accepted_values_stg_cdc__payments_status__pending__success__failed  [RUN]
+12:10:01  20 of 82 OK created sql table model pii.customers_pii .......................... [OK in 0.25s]
+12:10:01  23 of 82 START test not_null_stg_cdc__payments_event_id ........................ [RUN]
+12:10:01  18 of 82 PASS stg_cdc__orders::stg_cdc__orders_keeps_one_copy_of_a_redelivered_event  [PASS in 0.28s]
+12:10:01  30 of 82 START sql view model staging.stg_cdc__orders .......................... [RUN]
+12:10:01  21 of 82 OK created sql view model staging.stg_app__customers .................. [OK in 0.08s]
+12:10:01  24 of 82 START test not_null_stg_cdc__payments_lsn ............................. [RUN]
+12:10:01  22 of 82 PASS accepted_values_stg_cdc__payments_status__pending__success__failed  [PASS in 0.10s]
+12:10:01  25 of 82 START test not_null_stg_cdc__payments_payment_id ...................... [RUN]
+12:10:01  23 of 82 PASS not_null_stg_cdc__payments_event_id .............................. [PASS in 0.08s]
+12:10:01  26 of 82 START test unique_stg_cdc__payments_concat_payment_id_lsn_ ............ [RUN]
+12:10:01  30 of 82 OK created sql view model staging.stg_cdc__orders ..................... [OK in 0.07s]
+12:10:01  27 of 82 START test unique_stg_cdc__payments_event_id .......................... [RUN]
+12:10:01  24 of 82 PASS not_null_stg_cdc__payments_lsn ................................... [PASS in 0.09s]
+12:10:01  28 of 82 START test not_null_customers_pii_customer_id ......................... [RUN]
+12:10:01  25 of 82 PASS not_null_stg_cdc__payments_payment_id ............................ [PASS in 0.10s]
+12:10:01  29 of 82 START test unique_customers_pii_customer_id ........................... [RUN]
+12:10:01  26 of 82 PASS unique_stg_cdc__payments_concat_payment_id_lsn_ .................. [PASS in 0.09s]
+12:10:01  28 of 82 PASS not_null_customers_pii_customer_id ............................... [PASS in 0.04s]
+12:10:01  31 of 82 START test not_null_stg_app__customers_customer_id .................... [RUN]
+12:10:01  32 of 82 START test not_null_stg_app__customers_email_hash ..................... [RUN]
+12:10:01  27 of 82 PASS unique_stg_cdc__payments_event_id ................................ [PASS in 0.07s]
+12:10:01  33 of 82 START test not_null_stg_app__customers_is_test ........................ [RUN]
+12:10:02  29 of 82 PASS unique_customers_pii_customer_id ................................. [PASS in 0.06s]
+12:10:02  34 of 82 START test not_null_stg_app__customers_updated_at ..................... [RUN]
+12:10:02  32 of 82 PASS not_null_stg_app__customers_email_hash ........................... [PASS in 0.08s]
+12:10:02  31 of 82 PASS not_null_stg_app__customers_customer_id .......................... [PASS in 0.08s]
+12:10:02  35 of 82 START test unique_stg_app__customers_customer_id ...................... [RUN]
+12:10:02  33 of 82 PASS not_null_stg_app__customers_is_test .............................. [PASS in 0.06s]
+12:10:02  36 of 82 START test accepted_values_stg_cdc__orders_status__placed__shipped__completed__return_pending__returned  [RUN]
+12:10:02  37 of 82 START test assert_cdc_payments_stream_not_silent ...................... [RUN]
+12:10:02  34 of 82 PASS not_null_stg_app__customers_updated_at ........................... [PASS in 0.09s]
+12:10:02  38 of 82 START test not_null_stg_cdc__orders_event_id .......................... [RUN]
+12:10:02  35 of 82 PASS unique_stg_app__customers_customer_id ............................ [PASS in 0.08s]
+12:10:02  39 of 82 START test not_null_stg_cdc__orders_lsn ............................... [RUN]
+12:10:02  36 of 82 PASS accepted_values_stg_cdc__orders_status__placed__shipped__completed__return_pending__returned  [PASS in 0.08s]
+12:10:02  40 of 82 START test not_null_stg_cdc__orders_order_id .......................... [RUN]
+12:10:02  37 of 82 WARN 4 assert_cdc_payments_stream_not_silent .......................... [WARN 4 in 0.10s]
+12:10:02  41 of 82 START test unique_stg_cdc__orders_concat_order_id_lsn_ ................ [RUN]
+12:10:02  38 of 82 PASS not_null_stg_cdc__orders_event_id ................................ [PASS in 0.07s]
+12:10:02  42 of 82 START test unique_stg_cdc__orders_event_id ............................ [RUN]
+12:10:02  39 of 82 PASS not_null_stg_cdc__orders_lsn ..................................... [PASS in 0.08s]
+12:10:02  43 of 82 START sql incremental model core.payments ............................. [RUN]
+12:10:02  40 of 82 PASS not_null_stg_cdc__orders_order_id ................................ [PASS in 0.10s]
+12:10:02  44 of 82 START snapshot snapshots.customers_snapshot ........................... [RUN]
+12:10:02  41 of 82 PASS unique_stg_cdc__orders_concat_order_id_lsn_ ...................... [PASS in 0.12s]
+12:10:02  42 of 82 PASS unique_stg_cdc__orders_event_id .................................. [PASS in 0.13s]
+12:10:02  45 of 82 START unit_test orders::orders_latest_state_is_highest_lsn_not_latest_arrival  [RUN]
+12:10:02  43 of 82 OK created sql incremental model core.payments ........................ [OK in 0.25s]
+12:10:02  46 of 82 START test accepted_values_payments_payment_method__credit_card__bank_transfer__coupon__gift_card__apple_pay  [RUN]
+12:10:02  47 of 82 START test accepted_values_payments_status__pending__success__failed .. [RUN]
+12:10:02  45 of 82 PASS orders::orders_latest_state_is_highest_lsn_not_latest_arrival .... [PASS in 0.23s]
+12:10:02  56 of 82 START unit_test orders::orders_incremental_run_never_lets_an_older_event_win  [RUN]
+12:10:02  47 of 82 PASS accepted_values_payments_status__pending__success__failed ........ [PASS in 0.07s]
+12:10:02  46 of 82 PASS accepted_values_payments_payment_method__credit_card__bank_transfer__coupon__gift_card__apple_pay  [PASS in 0.10s]
+12:10:02  48 of 82 START test not_negative_payments_amount_cents ......................... [RUN]
+12:10:02  49 of 82 START test not_null_payments_amount_cents ............................. [RUN]
+12:10:02  44 of 82 OK snapshotted snapshots.customers_snapshot ........................... [OK in 0.34s]
+12:10:02  50 of 82 START test not_null_payments_cdc_ingested_at .......................... [RUN]
+12:10:02  48 of 82 WARN 1 not_negative_payments_amount_cents ............................. [WARN 1 in 0.09s]
+12:10:02  49 of 82 PASS not_null_payments_amount_cents ................................... [PASS in 0.10s]
+12:10:02  51 of 82 START test not_null_payments_cdc_lsn .................................. [RUN]
+12:10:02  50 of 82 PASS not_null_payments_cdc_ingested_at ................................ [PASS in 0.06s]
+12:10:02  52 of 82 START test not_null_payments_is_deleted ............................... [RUN]
+12:10:02  53 of 82 START test not_null_payments_order_id ................................. [RUN]
+12:10:02  56 of 82 PASS orders::orders_incremental_run_never_lets_an_older_event_win ..... [PASS in 0.16s]
+12:10:02  58 of 82 START sql incremental model core.orders ............................... [RUN]
+12:10:02  51 of 82 PASS not_null_payments_cdc_lsn ........................................ [PASS in 0.08s]
+12:10:02  52 of 82 PASS not_null_payments_is_deleted ..................................... [PASS in 0.07s]
+12:10:02  54 of 82 START test not_null_payments_payment_id ............................... [RUN]
+12:10:02  53 of 82 PASS not_null_payments_order_id ....................................... [PASS in 0.06s]
+12:10:02  55 of 82 START test unique_payments_payment_id ................................. [RUN]
+12:10:02  57 of 82 START sql view model core.customers_history ........................... [RUN]
+12:10:02  58 of 82 OK created sql incremental model core.orders .......................... [OK in 0.10s]
+12:10:02  59 of 82 START test accepted_values_orders_status__placed__shipped__completed__return_pending__returned  [RUN]
+12:10:02  54 of 82 PASS not_null_payments_payment_id ..................................... [PASS in 0.08s]
+12:10:02  60 of 82 START test assert_fulfilled_orders_have_a_payment ..................... [RUN]
+12:10:02  57 of 82 OK created sql view model core.customers_history ...................... [OK in 0.07s]
+12:10:02  55 of 82 PASS unique_payments_payment_id ....................................... [PASS in 0.08s]
+12:10:02  61 of 82 START test not_null_orders_cdc_ingested_at ............................ [RUN]
+12:10:02  62 of 82 START test not_null_orders_cdc_lsn .................................... [RUN]
+12:10:02  59 of 82 PASS accepted_values_orders_status__placed__shipped__completed__return_pending__returned  [PASS in 0.08s]
+12:10:02  63 of 82 START test not_null_orders_created_at ................................. [RUN]
+12:10:02  60 of 82 WARN 66 assert_fulfilled_orders_have_a_payment ........................ [WARN 66 in 0.07s]
+12:10:02  64 of 82 START test not_null_orders_customer_id ................................ [RUN]
+12:10:02  62 of 82 PASS not_null_orders_cdc_lsn .......................................... [PASS in 0.07s]
+12:10:02  65 of 82 START test not_null_orders_is_deleted ................................. [RUN]
+12:10:02  61 of 82 PASS not_null_orders_cdc_ingested_at .................................. [PASS in 0.08s]
+12:10:02  66 of 82 START test not_null_orders_order_id ................................... [RUN]
+12:10:02  63 of 82 PASS not_null_orders_created_at ....................................... [PASS in 0.07s]
+12:10:03  67 of 82 START test not_null_orders_status ..................................... [RUN]
+12:10:03  64 of 82 PASS not_null_orders_customer_id ...................................... [PASS in 0.07s]
+12:10:03  68 of 82 START test relationships_payments_order_id__order_id__ref_orders_ ..... [RUN]
+12:10:03  65 of 82 PASS not_null_orders_is_deleted ....................................... [PASS in 0.07s]
+12:10:03  69 of 82 START test unique_orders_order_id ..................................... [RUN]
+12:10:03  66 of 82 PASS not_null_orders_order_id ......................................... [PASS in 0.07s]
+12:10:03  70 of 82 START test not_null_customers_history_customer_id ..................... [RUN]
+12:10:03  67 of 82 PASS not_null_orders_status ........................................... [PASS in 0.08s]
+12:10:03  71 of 82 START test not_null_customers_history_valid_from ...................... [RUN]
+12:10:03  69 of 82 PASS unique_orders_order_id ........................................... [PASS in 0.07s]
+12:10:03  68 of 82 PASS relationships_payments_order_id__order_id__ref_orders_ ........... [PASS in 0.09s]
+12:10:03  72 of 82 START test unique_customers_history_customer_id ....................... [RUN]
+12:10:03  70 of 82 PASS not_null_customers_history_customer_id ........................... [PASS in 0.07s]
+12:10:03  71 of 82 PASS not_null_customers_history_valid_from ............................ [PASS in 0.04s]
+12:10:03  72 of 82 PASS unique_customers_history_customer_id ............................. [PASS in 0.03s]
+12:10:03  73 of 82 START sql table model core.customers .................................. [RUN]
+12:10:03  73 of 82 OK created sql table model core.customers ............................. [OK in 0.02s]
+12:10:03  74 of 82 START test not_null_customers_customer_id ............................. [RUN]
+12:10:03  75 of 82 START test not_null_customers_is_test ................................. [RUN]
+12:10:03  76 of 82 START test relationships_orders_customer_id__customer_id__ref_customers_  [RUN]
+12:10:03  77 of 82 START test unique_customers_customer_id ............................... [RUN]
+12:10:03  74 of 82 PASS not_null_customers_customer_id ................................... [PASS in 0.07s]
+12:10:03  75 of 82 PASS not_null_customers_is_test ....................................... [PASS in 0.07s]
+12:10:03  77 of 82 PASS unique_customers_customer_id ..................................... [PASS in 0.07s]
+12:10:03  76 of 82 WARN 3 relationships_orders_customer_id__customer_id__ref_customers_ .. [WARN 3 in 0.08s]
+12:10:03  78 of 82 START sql table model finance.fct_daily_revenue ....................... [RUN]
+12:10:03  78 of 82 OK created sql table model finance.fct_daily_revenue .................. [OK in 0.08s]
+12:10:03  79 of 82 START test unique_fct_daily_revenue_concat_order_date_payment_method_ . [RUN]
+12:10:03  79 of 82 PASS unique_fct_daily_revenue_concat_order_date_payment_method_ ....... [PASS in 0.02s]
+12:10:03  80 of 82 START sql table model finance.revenue_vs_finance ...................... [RUN]
+12:10:03  80 of 82 OK created sql table model finance.revenue_vs_finance ................. [OK in 0.03s]
+12:10:03  81 of 82 START test assert_daily_revenue_matches_finance ....................... [RUN]
+12:10:03  82 of 82 START test not_null_revenue_vs_finance_is_match ....................... [RUN]
+12:10:03  82 of 82 PASS not_null_revenue_vs_finance_is_match ............................. [PASS in 0.03s]
+12:10:03  81 of 82 FAIL 4 assert_daily_revenue_matches_finance ........................... [FAIL 4 in 0.03s]
+12:10:03  
+12:10:03  Finished running 2 incremental models, 1 seed, 1 snapshot, 4 table models, 67 data tests, 3 unit tests, 4 view models in 0 hours 0 minutes and 2.51 seconds (2.51s).
+12:10:03  
+12:10:03  Completed with 1 error, 0 partial successes, and 4 warnings:
+12:10:03  
+12:10:03  [ERROR]: in test assert_daily_revenue_matches_finance (tests\assert_daily_revenue_matches_finance.sql)
+12:10:03    Got 4 results, configured to fail if != 0
+12:10:03  
+12:10:03    compiled code at target\compiled\jaffle_shop\tests\assert_daily_revenue_matches_finance.sql
+12:10:03  
+12:10:03    See test failures:
+  ------------------------------------------------------------------------
+  select * from "warehouse"."audit"."assert_daily_revenue_matches_finance"
+  ------------------------------------------------------------------------
+12:10:03  
+12:10:03  [WARNING]: in test assert_cdc_payments_stream_not_silent (tests\assert_cdc_payments_stream_not_silent.sql)
+12:10:03  [WARNING]: Got 4 results, configured to warn if != 0
+12:10:03  
+12:10:03    compiled code at target\compiled\jaffle_shop\tests\assert_cdc_payments_stream_not_silent.sql
+12:10:03  
+12:10:03    See test failures:
+  -------------------------------------------------------------------------
+  select * from "warehouse"."audit"."assert_cdc_payments_stream_not_silent"
+  -------------------------------------------------------------------------
+12:10:03  
+12:10:03  [WARNING]: in test not_negative_payments_amount_cents (models\core\_core.yml)
+12:10:03  [WARNING]: Got 1 result, configured to warn if != 0
+12:10:03  
+12:10:03    compiled code at target\compiled\jaffle_shop\models\core\_core.yml\not_negative_payments_amount_cents.sql
+12:10:03  
+12:10:03    See test failures:
+  ----------------------------------------------------------------------
+  select * from "warehouse"."audit"."not_negative_payments_amount_cents"
+  ----------------------------------------------------------------------
+12:10:03  
+12:10:03  [WARNING]: in test assert_fulfilled_orders_have_a_payment (tests\assert_fulfilled_orders_have_a_payment.sql)
+12:10:03  [WARNING]: Got 66 results, configured to warn if != 0
+12:10:03  
+12:10:03    compiled code at target\compiled\jaffle_shop\tests\assert_fulfilled_orders_have_a_payment.sql
+12:10:03  
+12:10:03    See test failures:
+  --------------------------------------------------------------------------
+  select * from "warehouse"."audit"."assert_fulfilled_orders_have_a_payment"
+  --------------------------------------------------------------------------
+12:10:03  
+12:10:03  [WARNING]: in test relationships_orders_customer_id__customer_id__ref_customers_ (models\core\_core.yml)
+12:10:03  [WARNING]: Got 3 results, configured to warn if != 0
+12:10:03  
+12:10:03    compiled code at target\compiled\jaffle_shop\models\core\_core.yml\relationships_orders_customer_id__customer_id__ref_customers_.sql
+12:10:03  
+12:10:03    See test failures:
+  -------------------------------------------------------------------------------------------------
+  select * from "warehouse"."audit"."relationships_orders_customer_id__customer_id__ref_customers_"
+  -------------------------------------------------------------------------------------------------
+12:10:03  
+12:10:03  Done. PASS=77 WARN=4 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=82

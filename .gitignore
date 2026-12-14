@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+
+# dbt
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# Local warehouses (rebuilt by scripts/run_demo.py)
+*.duckdb
+*.duckdb.wal
+
+# OS
+.DS_Store

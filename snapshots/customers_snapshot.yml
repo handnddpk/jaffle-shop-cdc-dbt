@@ -1,0 +1,15 @@
+snapshots:
+  - name: customers_snapshot
+    description: >
+      SCD type 2 history of customers, captured from each daily export. It is built
+      on the hashed staging model, so the history never holds raw PII.
+    relation: ref('stg_app__customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      # updated_at is bumped on every change in the source, so valid_from is the
+      # real change time rather than the time the export was loaded.
+      strategy: timestamp
+      updated_at: updated_at
+      # A customer missing from a later export gets a closing "deleted" row.
+      hard_deletes: new_record

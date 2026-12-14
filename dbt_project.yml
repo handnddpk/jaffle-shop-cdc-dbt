@@ -1,0 +1,49 @@
+name: jaffle_shop
+version: "1.0.0"
+config-version: 2
+profile: jaffle_shop
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets: ["target", "logs"]
+
+vars:
+  # Each incremental run re-reads CDC events that landed this many hours before the
+  # current high-water mark. It covers a loader that commits slightly out of order.
+  # Re-reading is safe because the merge keeps the highest LSN per key.
+  cdc_lookback_hours: 6
+  # Roles that may read the pii schema on a warehouse that supports grants.
+  pii_readers: ["pii_reader"]
+
+models:
+  jaffle_shop:
+    staging:
+      +schema: staging
+      +materialized: view
+    core:
+      +schema: core
+      +materialized: table
+    pii:
+      +schema: pii
+      +materialized: table
+    marts:
+      finance:
+        +schema: finance
+        +materialized: table
+
+seeds:
+  jaffle_shop:
+    +schema: reference
+
+data_tests:
+  jaffle_shop:
+    # Keep failing rows in the audit schema so they can be queried after a run.
+    +store_failures: true
+    +schema: audit
+    pii:
+      # Never copy raw PII into audit tables.
+      +store_failures: false

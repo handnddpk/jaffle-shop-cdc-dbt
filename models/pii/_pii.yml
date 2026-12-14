@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: customers_pii
+    description: >
+      Raw customer PII (name, email, phone) for the few people allowed to see it.
+      Join to other models on customer_id. On BigQuery or Snowflake the grants
+      config restricts this schema to var pii_readers; columns would also carry
+      policy tags or masking policies.
+    config:
+      meta:
+        contains_pii: true
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: first_name
+        meta: { pii: true }
+      - name: last_name
+        meta: { pii: true }
+      - name: email
+        meta: { pii: true }
+      - name: phone
+        meta: { pii: true }

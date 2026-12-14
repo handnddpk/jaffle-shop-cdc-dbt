@@ -1,0 +1,54 @@
+version: 2
+
+sources:
+  - name: cdc
+    description: >
+      Debezium change events from the app's PostgreSQL database, landed from Kafka by
+      scripts/load.py. Append-only: one row per delivered event. Kafka delivers at
+      least once, so the same event can appear more than once.
+    schema: raw
+    loaded_at_field: "cast(ingested_at as timestamp)"
+    config:
+      freshness:
+        warn_after: { count: 6, period: hour }
+        error_after: { count: 24, period: hour }
+    tables:
+      - name: orders
+        identifier: cdc_orders
+        columns: &cdc_columns
+          - name: event_id
+            data_tests: [not_null]
+          - name: op
+            description: "r = snapshot read, c = insert, u = update, d = delete"
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ["r", "c", "u", "d"]
+          - name: lsn
+            description: Position in the Postgres log. Higher = later, but only compared within one record.
+            data_tests: [not_null]
+          - name: id
+            data_tests: [not_null]
+          - name: ingested_at
+            data_tests: [not_null]
+      - name: payments
+        identifier: cdc_payments
+        columns: *cdc_columns
+
+  - name: app
+    description: Daily full export of the app's customers table. Each load replaces the previous one.
+    schema: raw
+    tables:
+      - name: customers
+        columns:
+          - name: id
+            data_tests: [not_null, unique]
+          - name: first_name
+            meta: { pii: true }
+          - name: last_name
+            meta: { pii: true }
+          - name: email
+            meta: { pii: true }
+          - name: phone
+            meta: { pii: true }

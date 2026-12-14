@@ -1,0 +1,19 @@
+version: 2
+
+seeds:
+  - name: finance_daily_revenue
+    description: >
+      Daily revenue Finance pulled straight from the app database for orders created
+      10 to 16 Apr 2018. Treated as the truth that fct_daily_revenue must match.
+      Copied from data/finance_daily_revenue.csv.
+    config:
+      column_types:
+        order_date: date
+        payment_method: varchar
+        order_count: integer
+        amount: decimal(18, 2)
+    columns:
+      - name: order_date
+        data_tests: [not_null]
+      - name: payment_method
+        data_tests: [not_null]
